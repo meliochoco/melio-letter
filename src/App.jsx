@@ -18,7 +18,7 @@ export default function App() {
   const [step, setStep] = useState(null), [hash, setHash] = useState(letterHash), [stage, setStage] = useState('load'), [settled, setSettled] = useState(null), [draft, setDraft] = useState(null), [msg, setMsg] = useState(null), letter = useHistory(newLetter()), env = useHistory(newEnvelope()), mt = useRef(0);
   const say = useCallback((m) => { clearTimeout(mt.current); setMsg(m); mt.current = setTimeout(() => setMsg(null), 2600); }, []);
   useEffect(() => { const f = () => { const h = letterHash(); setHash(h); if (h) setStage('load'); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
-  useEffect(() => { const f = () => wake(); addEventListener('pointerdown', f); addEventListener('keydown', f); return () => { removeEventListener('pointerdown', f); removeEventListener('keydown', f); }; }, []);
+  useEffect(() => { const f = () => wake(), ev = ['pointerup', 'touchend', 'click', 'keydown']; ev.forEach((e) => addEventListener(e, f, true)); return () => ev.forEach((e) => removeEventListener(e, f, true)); }, []); // 휴대폰은 손을 뗄 때 비로소 소리를 허락한다
   // 새로고침하면 하던 곳에서 이어지고, 나중에 다시 오면 '이어서 쓰기'로 복구한다
   useEffect(() => { kv.get('draft').then((d) => { if (d) { letter.reset({ ...newLetter(), ...d.letter }); env.reset({ ...newEnvelope(), ...d.env }); if (filled(d.letter, d.env)) setDraft(d.step); } setStep(d && sessionStorage.getItem('melio-live') && !letterHash() ? d.step : 'intro'); }); }, []);
   const save = useRef(null); save.current = step && step !== 'intro' && !hash ? { step, letter: letter.now, env: env.now } : null;

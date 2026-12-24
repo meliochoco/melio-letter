@@ -31,7 +31,7 @@ export const ROOM = {
 };
 
 export const SOUND = Object.fromEntries(['music', 'fire', 'paper', 'fold', 'sticker', 'peel', 'ribbon', 'wax', 'stamp', 'envelope', 'pen', 'chime'].map((n) => [n, `${A}sound/${n}.mp3`]));
-export const VOLUME = { music: 0.34, fire: 0.16, sfx: 0.7 };
+export const VOLUME = { music: 0.5, fire: 0.16, sfx: 0.7 };
 
 export const GRAIN = `${A}paper-grain.webp`;
 const paper = (id, name) => ({ id, name, file: `${A}papers/${id}.svg` });
