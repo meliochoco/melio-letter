@@ -11,9 +11,9 @@ export const BRAND = {
   made: 'Made by Melio',
 };
 
-/** 스마트스토어 주소. 비어 있으면 [구경하기]가 "준비 중"으로 표시됩니다. */
+/** [구경하기]가 여는 스마트스토어 주소. 맛마다 상품이 따로 있으면 아래 url 에 적고, 비워 두면 home 이 열립니다. */
 export const SHOP = {
-  home: '',
+  home: 'https://smartstore.naver.com/meliochoco/products/13724301752',
   options: [
     { id: 'dark', name: '발로나 다크', photo: `${A}chocolate/dark.webp`, sub: [{ id: '70', name: '70%', note: '진하고 쌉싸름한', url: '' }, { id: '55', name: '55%', note: '부드럽고 달콤한', url: '' }] },
     { id: 'milk', name: '발로나 밀크', photo: `${A}chocolate/milk.webp`, url: '' },
